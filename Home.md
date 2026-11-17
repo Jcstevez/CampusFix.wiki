@@ -3,7 +3,7 @@
 Sistema de gestión y seguimiento de **incidencias del campus** (tecnología e infraestructura), diseñado como una nueva función de la **App Sabana** ("Reportar alerta").
 Proyecto de *Diseño y Arquitectura de Software* — Universidad de La Sabana.
 
-Repositorio: https://github.com/Jcstevez/CampusFix
+Repositorio: https://github.com/Jcstevez/CampusFix · Sistema desplegado: https://campusfix-chbc.onrender.com
 
 ![Pantalla de reporte con QR](images/reportar.png)
 
@@ -48,3 +48,15 @@ Todo sobre una **arquitectura hexagonal** (puertos y adaptadores), con pruebas u
 | [Pruebas de carga](Pruebas-de-carga) | SLO, resultados y cuello de botella |
 | [Trazabilidad de retos](Trazabilidad-de-retos) | Reto → decisión → código → prueba → resultado |
 | [Limitaciones y Corte 3](Limitaciones-y-Corte-3) | Lo que no se hizo y lo que sigue |
+
+## Corte 3: entrega continua y segura
+
+| Página | Contenido |
+|---|---|
+| [Evolución](Evolucion) | Los tres cortes, qué se mantuvo, qué cambió y la retroalimentación del Corte 2 |
+| [DevOps](DevOps) | Pipeline, etapas, umbrales, despliegue y rollback |
+| [Seguridad](Seguridad) | Modelo de amenazas STRIDE, compuertas, hallazgos y PR bloqueado |
+| [Vista de despliegue](Vista-de-despliegue) | Dónde corre cada contenedor y cómo se comunican |
+| [ADR-002](ADR-002-Estrategia-de-despliegue) · [ADR-003](ADR-003-Seguridad-del-pipeline) | Decisiones de despliegue y de seguridad del pipeline |
+| [Guía de implementación](Guia-de-implementacion) | Cómo instalar y operar CampusFix, para el equipo técnico del negocio |
+| [SLO](SLO) · [Changelog](Changelog) | Objetivos de servicio y versiones |

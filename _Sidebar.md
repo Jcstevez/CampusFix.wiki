@@ -21,3 +21,14 @@
 - [Pruebas de carga](Pruebas-de-carga)
 - [Trazabilidad de retos](Trazabilidad-de-retos)
 - [Limitaciones y Corte 3](Limitaciones-y-Corte-3)
+
+**Corte 3**
+- [Evolución](Evolucion)
+- [DevOps](DevOps)
+- [Seguridad](Seguridad)
+- [Vista de despliegue](Vista-de-despliegue)
+- [ADR-002](ADR-002-Estrategia-de-despliegue)
+- [ADR-003](ADR-003-Seguridad-del-pipeline)
+- [Guía de implementación](Guia-de-implementacion)
+- [SLO](SLO)
+- [Changelog](Changelog)

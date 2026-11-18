@@ -29,6 +29,9 @@ Todo sobre una **arquitectura hexagonal** (puertos y adaptadores), con pruebas u
 | Pruebas de integración | 40 correctas, 0 fallas (H2, ZXing y HTTP reales) |
 | Cobertura (JaCoCo) | 96,6 % instrucciones · 82,0 % ramas |
 | Carga | Todos los SLO se cumplen, 0 % de errores hasta 400 usuarios virtuales (~1480 req/s) |
+| Pipeline (Corte 3) | 8 checks obligatorios en cada PR, ~3 min; CD automático a Render con humo y k6 sobre los endpoints de los retos |
+| Seguridad (Corte 3) | SAST, SCA, secretos e imagen en 0 hallazgos bloqueantes; PR #22 (Log4Shell) y PR #20 (arquitectura) bloqueados |
+| Entrega | Release v1.0.0, rollback probado, [sistema desplegado](https://campusfix-chbc.onrender.com) |
 
 ## Índice
 
@@ -47,7 +50,7 @@ Todo sobre una **arquitectura hexagonal** (puertos y adaptadores), con pruebas u
 | [Pruebas](Pruebas) | Estrategia por niveles y resultados |
 | [Pruebas de carga](Pruebas-de-carga) | SLO, resultados y cuello de botella |
 | [Trazabilidad de retos](Trazabilidad-de-retos) | Reto → decisión → código → prueba → resultado |
-| [Limitaciones y Corte 3](Limitaciones-y-Corte-3) | Lo que no se hizo y lo que sigue |
+| [Límites del sistema final](Limitaciones-y-Corte-3) | Lo que CampusFix todavía no hace |
 
 ## Corte 3: entrega continua y segura
 

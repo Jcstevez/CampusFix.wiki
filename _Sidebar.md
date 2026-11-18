@@ -20,7 +20,7 @@
 - [Pruebas](Pruebas)
 - [Pruebas de carga](Pruebas-de-carga)
 - [Trazabilidad de retos](Trazabilidad-de-retos)
-- [Limitaciones y Corte 3](Limitaciones-y-Corte-3)
+- [Límites del sistema final](Limitaciones-y-Corte-3)
 
 **Corte 3**
 - [Evolución](Evolucion)

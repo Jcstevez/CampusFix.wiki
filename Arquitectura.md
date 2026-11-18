@@ -12,7 +12,7 @@ correcto de incidencia), **Strategy** (tratamiento por tipo), **Adapter**
 
 ## 2. Retos asignados y trazabilidad
 
-Ver la tabla en el [README](Diagramas-C4).
+Ver la tabla en el [README](Trazabilidad-de-retos).
 
 ## 3. Comparación de estilos y decisión
 
@@ -86,7 +86,7 @@ se conocen.
 
 Ver [pruebas.md](Pruebas).
 
-## 7. Límites conocidos y trabajo pendiente para el Corte 3
+## 7. Límites conocidos al cerrar el Corte 2
 
 - Correo y alertas son **simulados** (bandeja en memoria acotada a 10 000):
   falta un adaptador SMTP/push real.
@@ -103,4 +103,14 @@ Ver [pruebas.md](Pruebas).
 - H2 en memoria: los datos se pierden al reiniciar. El repositorio abre una
   conexión por operación (sin pool), suficiente para la carga probada pero
   candidato a cuello de botella (ver resultados de carga).
-- El Corte 3 automatizará esto en CI/CD con prácticas DevSecOps.
+- Cómo se resolvió cada punto en el Corte 3: ver [evolucion.md](Evolucion) §4.
+
+## 8. Vista de despliegue (Corte 3)
+
+El sistema se despliega como **un solo contenedor** (`ghcr.io/jcstevez/campusfix:<SHA>`) en Render. GitHub Actions construye y escanea la imagen, la publica en GHCR con el SHA del commit y llama al Deploy Hook de Render; después corre la prueba de humo y la prueba de carga k6 contra la URL pública. El diagrama C4 de despliegue está en [diagramas/despliegue.md](Vista-de-despliegue) y las decisiones en [ADR-002](ADR-002-Estrategia-de-despliegue) y [ADR-003](ADR-003-Seguridad-del-pipeline).
+
+| Nodo | Qué corre | Cómo se comunica |
+|---|---|---|
+| GitHub Actions | `ci.yml` (8 checks) y `cd.yml` (publicar, desplegar, humo, k6) | Publica la imagen en GHCR; llama al Deploy Hook de Render por HTTPS |
+| GHCR | Imagen `campusfix` etiquetada con SHA y versión | Render descarga la imagen |
+| Render (Web Service Docker) | Contenedor CampusFix: JVM 21, usuario `app` sin root, healthcheck `/salud`, H2 en `/data` | Usuarios por HTTPS; el pipeline prueba `/salud` y los endpoints de los retos |

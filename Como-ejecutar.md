@@ -2,11 +2,27 @@
 
 ## Requisitos
 
+- **Docker 24+ con Compose v2** (para correrlo en contenedor)
 - **JDK 21 o superior** (`java -version`)
 - **Maven 3.9+** (`mvn -v`)
 - **k6** solo para las pruebas de carga (`winget install k6`)
 
-## Descargar y correr
+## Con Docker (recomendado)
+
+Solo necesitas Docker con Compose.
+
+```
+git clone https://github.com/Jcstevez/CampusFix.git
+cd CampusFix
+cp .env.example .env
+docker compose up --build
+```
+
+Cuando `docker compose ps` muestre `healthy`, abre `http://localhost:8080`. La salud está en `http://localhost:8080/salud`. Los datos quedan en el volumen `campusfix-data`. Detalle completo en la [Guía de implementación](Guia-de-implementacion).
+
+## Sin Docker (para desarrollo)
+
+### Descargar y correr
 
 ```
 git clone https://github.com/Jcstevez/CampusFix.git
@@ -46,4 +62,4 @@ Arranca la app, corre los tres escenarios (baseline, carga, estrés) y la apaga.
 | `curl` falla en PowerShell | En PowerShell `curl` es otro comando: usa `curl.exe` |
 | Puerto 8080 ocupado | Cierra la otra instancia o cambia `PORT` |
 | Maven lento dentro de OneDrive | La carpeta `target/` genera muchos archivos: clona fuera de OneDrive (por ejemplo `C:\dev`) |
-| Los reportes desaparecen | Es esperado: H2 está en memoria |
+| Los reportes desaparecen | Con `mvn exec:java` H2 está en memoria. Con Docker, revisa que `.env` tenga `JDBC_URL=jdbc:h2:file:/data/campusfix` |
